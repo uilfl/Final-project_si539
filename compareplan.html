@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Compare course schedules and review daily agendas.">
+    <title>Compare Plans · Course Planner</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+        <a class="site-logo" href="index.html">Course Planner</a>
+        <nav class="site-nav" aria-label="Primary navigation">
+            <a href="index.html">Planner</a>
+            <a href="compareplan.html" aria-current="page">Compare plans</a>
+        </nav>
+    </header>
+    <main id="main-content" tabindex="-1">
+       <section id="compare" class="compare-section" aria-labelledby="compare-title">
+            <div class="section-heading">
+                <div>
+                    <h1 id="compare-title">Compare plans</h1>
+                    <p>Review two possible schedules side by side.</p>
+                </div>
+
+            </div>
+
+            <p id="comparison-help">Highlighted courses have a different section or appear in only one plan. Compare each plan against the other selected plan.</p>
+            <div class="comparison-controls">
+                <div><label for="compare-left">First plan</label><select id="compare-left"></select></div>
+                <div><label for="compare-right">Second plan</label><select id="compare-right"></select></div>
+                <fieldset class="mobile-switcher">
+                    <legend>View daily agenda for</legend>
+                    <div class="plan-toggle">
+                        <input type="radio" id="mobile-plan-left" name="mobile-plan" value="left" aria-controls="plan-comparison" checked>
+                        <label for="mobile-plan-left" id="mobile-label-left">Plan A</label>
+                        <input type="radio" id="mobile-plan-right" name="mobile-plan" value="right" aria-controls="plan-comparison">
+                        <label for="mobile-plan-right" id="mobile-label-right">Plan B</label>
+                    </div>
+                </fieldset>
+            </div>
+            <p id="compare-status" role="status" aria-atomic="true"></p>
+            <div class="plan-comparison" id="plan-comparison" aria-describedby="comparison-help"></div>
+            <noscript><p>Enable JavaScript to compare schedules. <a href="index.html">Return to the planner</a>.</p></noscript>
+        </section>
+    </main>
+    <footer class="site-footer"><p>Course Planner · Fall 2026</p></footer>
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Build and compare course schedules.">
+    <title>Course Planner</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+        <a class="site-logo" href="index.html">Course Planner</a>
+        <nav class="site-nav" aria-label="Primary navigation">
+            <a href="index.html" aria-current="page">Planner</a>
+            <a href="compareplan.html">Compare plans</a>
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        <section class="page-intro" aria-labelledby="page-title">
+            <p class="eyebrow">SI 539 · Fall 2026</p>
+            <h1 id="page-title">Plan your semester</h1>
+            <p>Add courses, switch between sections, and compare schedules before you register.</p>
+        </section>
+
+        <section id="planner" class="planner-section" aria-labelledby="planner-title">
+            <div class="section-heading">
+                <div>
+                    <h2 id="planner-title">Schedule planner</h2>
+                    <p>Choose a plan and add courses to your weekly schedule.</p>
+                </div>
+                <label for="active-plan">Active plan</label>
+                <select id="active-plan" name="active-plan">
+                    <option value="plan-a">Plan A</option>
+                    <option value="plan-b">Plan B</option>
+                </select>
+            </div>
+
+            <div class="planner-layout">
+                <aside class="course-catalog" aria-labelledby="catalog-title">
+                    <div class="panel-heading">
+                        <h3 id="catalog-title">Available courses</h3>
+                        <button type="button" class="button button-secondary" id="add-course-button">
+                            + Add course
+                        </button>
+                    </div>
+                    <label for="course-search">Search courses</label>
+                    <input id="course-search" type="search" placeholder="Search by course or title">
+
+                    <p id="search-status" class="visually-hidden" role="status"></p>
+                    <ul class="course-list">
+                        <li class="course-option">
+                            <div>
+                                <strong>SI 539</strong>
+                                <span>Web Design</span>
+                            </div>
+                            <button type="button" class="button button-small" data-course="si-539" aria-label="Add SI 539">Add</button>
+                        </li>
+                        <li class="course-option">
+                            <div>
+                                <strong>SI 506</strong>
+                                <span>Data Manipulation</span>
+                            </div>
+                            <button type="button" class="button button-small" data-course="si-506" aria-label="Add SI 506">Add</button>
+                        </li>
+                        <li class="course-option">
+                            <div>
+                                <strong>SI 618</strong>
+                                <span>Information Visualization</span>
+                            </div>
+                            <button type="button" class="button button-small" data-course="si-618" aria-label="Add SI 618">Add</button>
+                        </li>
+                    </ul>
+                </aside>
+
+                <section class="schedule-panel" aria-labelledby="schedule-title">
+                    <div class="panel-heading">
+                        <div>
+                            <h3 id="schedule-title">Your schedule</h3>
+                            <p id="planner-status" class="visually-hidden" role="status" aria-atomic="true"></p>
+                            <p id="schedule-summary">2 courses · 6 credits</p>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning" id="conflict-alert" role="alert" hidden>
+                        <strong>Time conflict detected.</strong>
+                        <span id="conflict-message"></span>
+                    </div>
+
+                    <ul class="selected-course-list" id="selected-course-list" aria-label="Selected courses"></ul>
+
+                    <div class="schedule-grid-wrapper" role="region" aria-label="Weekly course schedule, scroll horizontally to view all days" tabindex="0">
+                        <div class="schedule-grid" id="schedule-grid"></div>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+     
+    </main>
+
+    <footer class="site-footer">
+        <p>Course Planner · Fall 2026</p>
+    </footer>
+
+    <noscript><p>Enable JavaScript to add courses and edit schedules.</p></noscript>
+    <script src="js/script.js"></script>
+</body>
+</html>
